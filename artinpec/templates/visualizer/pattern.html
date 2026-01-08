@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="step step-2">
+  <div class="image-preview-area">
+    <canvas id="patternCanvas" width="600" height="400"></canvas>
+  </div>
+
+  <aside class="controls-panel">
+    <h3>Настройки узора</h3>
+
+    <div class="control-block">
+      <label>Тип узора:</label>
+      <select id="patternMode">
+        <option value="lines">Линии</option>
+        <option value="spiral">Спираль</option>
+      </select>
+    </div>
+
+    <!-- === Параметры линий === -->
+    <div id="lineSettings" class="control-section">
+      <label>Количество линий:</label>
+      <input id="numLines" type="range" min="10" max="400" value="249">
+
+      <label>Минимальная толщина:</label>
+      <input id="minThickness" type="range" min="0.1" max="3" step="0.1" value="0.2">
+
+      <label>Максимальная толщина:</label>
+      <input id="maxThickness" type="range" min="1" max="30" step="0.1" value="6.0">
+
+      <label>Ориентация:</label>
+      <select id="orientation">
+        <option value="vertical">Вертикальная</option>
+        <option value="horizontal">Горизонтальная</option>
+      </select>
+    </div>
+
+    <!-- === Параметры спирали === -->
+    <div id="spiralSettings" class="control-section" style="display:none;">
+      <label>Приращение радиуса:</label>
+      <input id="radiusInc" type="range" min="0.002" max="0.05" step="0.001" value="0.01">
+
+      <label>Минимальный диаметр точки:</label>
+      <input id="minDot" type="range" min="0.1" max="3" step="0.1" value="0.5">
+
+      <label>Максимальный диаметр точки:</label>
+      <input id="maxDot" type="range" min="1" max="30" step="0.1" value="5.0">
+    </div>
+
+    <button id="nextStep2" class="btn primary">Далее →</button>
+  </aside>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("patternCanvas");
+      const ctx = canvas.getContext("2d");
+      const img = new Image();
+      const storedImage = localStorage.getItem("uploadedImage");
+
+      // --- элементы управления
+      const modeSelect = document.getElementById("patternMode");
+      const lineSettings = document.getElementById("lineSettings");
+      const spiralSettings = document.getElementById("spiralSettings");
+
+      // линии
+      const numLinesInput = document.getElementById("numLines");
+      const minThickInput = document.getElementById("minThickness");
+      const maxThickInput = document.getElementById("maxThickness");
+      const orientationSelect = document.getElementById("orientation");
+
+      // спираль
+      const radiusIncInput = document.getElementById("radiusInc");
+      const minDotInput = document.getElementById("minDot");
+      const maxDotInput = document.getElementById("maxDot");
+
+      if (!storedImage) {
+        ctx.fillStyle = "#ccc";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#333";
+        ctx.font = "16px sans-serif";
+        ctx.fillText("Нет загруженного изображения", 150, 200);
+        return;
+      }
+
+      img.src = storedImage;
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        drawPattern();
+      };
+
+      // ===== Общая точка входа =====
+      function drawPattern() {
+        const mode = modeSelect.value;
+        if (mode === "lines") drawHalftone();
+        else drawSpiral();
+      }
+
+      // ======== Линии (без изменений) ========
+      function drawHalftone() {
+        const numLines = parseInt(numLinesInput.value);
+        const minT = parseFloat(minThickInput.value);
+        const maxT = parseFloat(maxThickInput.value);
+        const orientation = orientationSelect.value;
+
+        const tempCanvas = document.createElement("canvas");
+        tempCanvas.width = img.width;
+        tempCanvas.height = img.height;
+        const tctx = tempCanvas.getContext("2d");
+        tctx.drawImage(img, 0, 0, img.width, img.height);
+        const srcData = tctx.getImageData(0, 0, img.width, img.height).data;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "rgba(0,0,0,1)";
+        ctx.lineWidth = 1;
+
+        if (orientation === "horizontal") {
+          const spacing = img.height / numLines;
+          for (let lineIdx = 0; lineIdx < numLines; lineIdx++) {
+            const yCenter = (lineIdx + 0.5) * spacing;
+            const y = Math.floor(yCenter);
+
+            for (let x = 0; x < img.width; x++) {
+              const idx = (y * img.width + x) * 4;
+              const r = srcData[idx];
+              const g = srcData[idx + 1];
+              const b = srcData[idx + 2];
+              const brightness = (r + g + b) / 3;
+              const thickness = minT + ((255 - brightness) / 255) * (maxT - minT);
+              const y0 = yCenter - thickness / 2;
+              ctx.fillRect(x, y0, 1, thickness);
+            }
+          }
+        } else {
+          const spacing = img.width / numLines;
+          for (let lineIdx = 0; lineIdx < numLines; lineIdx++) {
+            const xCenter = (lineIdx + 0.5) * spacing;
+            const x = Math.floor(xCenter);
+
+            for (let y = 0; y < img.height; y++) {
+              const idx = (y * img.width + x) * 4;
+              const r = srcData[idx];
+              const g = srcData[idx + 1];
+              const b = srcData[idx + 2];
+              const brightness = (r + g + b) / 3;
+              const thickness = minT + ((255 - brightness) / 255) * (maxT - minT);
+              const x0 = xCenter - thickness / 2;
+              ctx.fillRect(x0, y, thickness, 1);
+            }
+          }
+        }
+
+        localStorage.setItem("patternImage", canvas.toDataURL("image/png"));
+      }
+
+      // ======== Спираль ========
+      function drawSpiral() {
+        const radiusInc = parseFloat(radiusIncInput.value);
+        const minDot = parseFloat(minDotInput.value);
+        const maxDot = parseFloat(maxDotInput.value);
+        const angleInc = 0.005;
+
+        // --- подготавливаем квадратное изображение (по минимальной стороне)
+        const size = Math.min(img.width, img.height);
+        const tempCanvas = document.createElement("canvas");
+        tempCanvas.width = size;
+        tempCanvas.height = size;
+        const tctx = tempCanvas.getContext("2d");
+
+        const offsetX = (img.width - size) / 2;
+        const offsetY = (img.height - size) / 2;
+        tctx.drawImage(img, offsetX, offsetY, size, size, 0, 0, size, size);
+        const srcData = tctx.getImageData(0, 0, size, size).data;
+
+        // --- основной холст
+        canvas.width = size;
+        canvas.height = size;
+        ctx.clearRect(0, 0, size, size);
+
+        const cx = size / 2;
+        const cy = size / 2;
+        let r = 0;
+        let angle = 0;
+        const radiusMax = size / 2;
+
+        ctx.fillStyle = "rgba(0,0,0,1)";
+
+        while (r < radiusMax) {
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+
+          const px = Math.floor(x);
+          const py = Math.floor(y);
+
+          if (px >= 0 && px < size && py >= 0 && py < size) {
+            const idx = (py * size + px) * 4;
+            const rC = srcData[idx];
+            const gC = srcData[idx + 1];
+            const bC = srcData[idx + 2];
+            const brightness = (rC + gC + bC) / 3;
+            const dotDiam = minDot + ((255 - brightness) / 255) * (maxDot - minDot);
+            const rad = dotDiam / 2;
+            ctx.beginPath();
+            ctx.arc(x, y, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          angle += angleInc;
+          r += radiusInc;
+        }
+
+        localStorage.setItem("patternImage", canvas.toDataURL("image/png"));
+      }
+
+      // --- переключение режима
+      modeSelect.addEventListener("change", () => {
+        const mode = modeSelect.value;
+        if (mode === "lines") {
+          lineSettings.style.display = "flex";
+          spiralSettings.style.display = "none";
+        } else {
+          lineSettings.style.display = "none";
+          spiralSettings.style.display = "flex";
+        }
+        drawPattern();
+      });
+
+      // --- обновление при изменении параметров
+      [
+        numLinesInput, minThickInput, maxThickInput, orientationSelect,
+        radiusIncInput, minDotInput, maxDotInput
+      ].forEach(ctrl => ctrl.addEventListener("input", drawPattern));
+
+      // --- кнопка "Далее"
+      document.getElementById("nextStep2").addEventListener("click", () => {
+        const result = localStorage.getItem("patternImage");
+        if (result) window.location.href = "/visualizer/facade";
+        else alert("Обработанное изображение не создано");
+      });
+    })();
+  </script>
+
+  <style>
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 10px;
+      min-width: 220px;
+      max-width: 250px;
+      height: calc(100vh - 120px);
+      /* чуть меньше полной высоты */
+      overflow-y: auto;
+      box-sizing: border-box;
+    }
+
+    .control-section,
+    .control-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px !important;
+    }
+
+    label {
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    input[type="range"],
+    select,
+    input[type="number"] {
+      width: 100%;
+    }
+
+    .image-preview-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    canvas#patternCanvas {
+      max-width: 90%;
+      max-height: 80vh;
+    }
+  </style>
+
+</div>
+{% endblock %}

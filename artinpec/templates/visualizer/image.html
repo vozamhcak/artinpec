@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="step step-1">
+    <div class="upload-area" id="uploadArea">
+        <input type="file" id="imageInput" hidden>
+        <label for="imageInput" class="upload-box" id="uploadBox">
+            <div class="upload-content" id="uploadPrompt">
+                <h2>Загрузите изображение</h2>
+                <p>Нажмите на область, чтобы выбрать файл</p>
+            </div>
+        </label>
+    </div>
+
+    <div class="image-preview" id="imagePreviewContainer" style="display:none;">
+        <img id="previewImage" src="" alt="Загруженное изображение">
+    </div>
+
+    <div class="upload-controls" id="uploadControls" style="display:none;">
+        <button id="removeImage" class="btn">Сбросить</button>
+        <button id="nextStep1" class="btn primary">Далее →</button>
+    </div>
+</div>
+{% endblock %}

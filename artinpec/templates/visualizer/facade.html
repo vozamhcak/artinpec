@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="step step-3">
+  <div class="facade-section">
+    <!-- Левая часть: загрузка или предпросмотр -->
+    <div class="facade-left">
+      <div class="upload-area" id="facadeUploadArea">
+        <input type="file" id="facadeInput" hidden>
+        <label for="facadeInput" class="upload-box" id="facadeUploadBox">
+          <div class="upload-content" id="facadePrompt">
+            <h2>Загрузите изображение фасада</h2>
+            <p>Нажмите, чтобы выбрать фото фасада</p>
+          </div>
+        </label>
+      </div>
+
+      <!-- Предпросмотр -->
+      <div class="image-preview" id="facadePreviewContainer" style="display:none;">
+        <img id="facadePreview" src="" alt="Загруженный фасад">
+      </div>
+
+      <!-- Кнопки -->
+      <div class="upload-controls" id="facadeControls" style="display:none;">
+        <button id="removeFacade" class="btn">Сбросить</button>
+        <button id="nextStep3" class="btn primary">Далее →</button>
+      </div>
+    </div>
+
+    <!-- Правая часть: галерея готовых фасадов -->
+    <aside class="facade-gallery">
+      <h3>Либо выберите готовый фасад</h3>
+      <div class="gallery-list">
+        {% for i in range(1, 6) %}
+        <img src="/static/images/preview_facads/facade{{ i }}.jpg" alt="Фасад {{ i }}" class="gallery-item">
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (() => {
+      const facadeInput = document.getElementById("facadeInput");
+      const facadePreview = document.getElementById("facadePreview");
+      const facadePreviewContainer = document.getElementById("facadePreviewContainer");
+      const facadeUploadBox = document.getElementById("facadeUploadBox");
+      const facadeControls = document.getElementById("facadeControls");
+      const facadeGallery = document.querySelector(".facade-gallery");
+      const facadeLeft = document.querySelector(".facade-left");
+
+      // === загрузка пользовательского фасада ===
+      facadeInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const imageData = ev.target.result; // base64-данные
+          facadePreview.src = imageData;
+
+          // отображаем предпросмотр
+          facadePreviewContainer.style.display = "flex";
+          facadeUploadBox.style.display = "none";
+          facadeControls.style.display = "flex";
+
+          // скрываем галерею
+          if (facadeGallery) facadeGallery.style.display = "none";
+          if (facadeLeft) facadeLeft.classList.add("wide");
+
+          // сохраняем base64 в localStorage
+          localStorage.setItem("selectedFacade", imageData);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // === выбор готового фасада ===
+      const galleryItems = document.querySelectorAll(".gallery-item");
+      galleryItems.forEach((img) => {
+        img.addEventListener("click", () => {
+          facadePreview.src = img.src;
+          facadePreviewContainer.style.display = "flex";
+          facadeUploadBox.style.display = "none";
+          facadeControls.style.display = "flex";
+          localStorage.setItem("selectedFacade", img.src);
+
+          galleryItems.forEach((i) => i.classList.remove("selected"));
+          img.classList.add("selected");
+
+          if (facadeGallery) facadeGallery.style.display = "none";
+          if (facadeLeft) facadeLeft.classList.add("wide");
+        });
+      });
+
+      // === кнопка удаления ===
+      document.getElementById("removeFacade").addEventListener("click", () => {
+        facadeInput.value = "";
+        facadePreview.src = "";
+        facadePreviewContainer.style.display = "none";
+        facadeUploadBox.style.display = "flex";
+        facadeControls.style.display = "none";
+        localStorage.removeItem("selectedFacade");
+
+        galleryItems.forEach((i) => i.classList.remove("selected"));
+        if (facadeGallery) facadeGallery.style.display = "block";
+        if (facadeLeft) facadeLeft.classList.remove("wide");
+      });
+
+      // === переход дальше ===
+      document.getElementById("nextStep3").addEventListener("click", () => {
+        const selected = localStorage.getItem("selectedFacade");
+        if (!selected) {
+          alert("Пожалуйста, выберите или загрузите фасад.");
+          return;
+        }
+        window.location.href = "/visualizer/overlay";
+      });
+    })();
+  </script>
+</div>
+{% endblock %}

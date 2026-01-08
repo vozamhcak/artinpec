@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art in PEC</title>
+
+    <!-- Plyr video player -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css">
+    <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.js"></script>
+
+    <!-- Подключение шрифтов и стилей -->
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/fonts.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <div class="page-container">
+        <section class="hero">
+
+            <!-- ===== Левая колонка ===== -->
+            <div class="hero-left">
+                <h1 class="brand">Art in PEC</h1>
+
+                <div class="innovation-block">
+                    <h2>ИНОВАЦИИ</h2>
+                    <div class="divider"></div>
+
+                    <div class="innovation-text">
+                        <p>
+                            Искусство встречается с технологиями 3D-печати. Наши скульпторы и технологи превращают
+                            линейный растр в уникальные изображения, где линии разной толщины и оттенка создают
+                            завораживающий оптический эффект — всё это благодаря 3D-плоттеру, современным технологиям и
+                            воображению архитектора.
+                        </p>
+                    </div>
+
+                    <div class="divider"></div>
+                </div>
+
+            </div>
+
+            <!-- ===== Правая колонка ===== -->
+            <div class="hero-right">
+                <div class="hero-image">
+                    <img src="/static/images/hero_section.jpg" alt="Art in PEC Hero Image">
+
+                    <div class="hero-overlay">
+                        <div class="hero-top">
+                            <div class="photo-engraved">
+                                <div class="v-line"></div>
+                                <span>Photo Engraved Concrete</span>
+                                <div class="v-line"></div>
+                            </div>
+
+                            <nav class="hero-nav">
+                                <a href="#visualizer">визуализатор</a>
+                                <a href="#collection">коллекция</a>
+                                <a href="#">презентация</a>
+                                <a href="#contacts">контакты</a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+
+        <!-- ===================== VISUALIZER SECTION ===================== -->
+        <section class="visualizer" id="visualizer">
+
+            <div class="visualizer-video">
+                <video id="demoVideo" class="plyr__video-embed" playsinline controls>
+                    <source src="/static/images/video.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+            </div>
+
+            <div class="visualizer-text">
+                <h2>ВИЗУАЛИЗАТОР</h2>
+                <p class="subtitle">Ваши идеи на фасадах</p>
+                <div class="divider"></div>
+
+                <p class="description">
+                    С этим инструментом вы можете мгновенно визуализировать свои идеи: загрузите изображение,
+                    алгоритм преобразует его в рисунок из линий, выберите или загрузите здание — и сразу увидите,
+                    как ваш рисунок будет выглядеть на фасаде.
+                </p>
+
+                <div class="divider"></div>
+                <a href="/visualizer/image" class="try-link">ПОПРОБОВАТЬ →</a>
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- ===================== COLLECTION SECTION ===================== -->
+        <section class="collection" id="collection">
+
+            <div class="collection-head">
+                <h2>КОЛЛЕКЦИЯ</h2>
+                <p class="subtitle">Референсы и примеры</p>
+                <div class="divider"></div>
+            </div>
+
+            <!-- ===================== VOLNS (SPLIT) CAROUSEL ===================== -->
+            <div class="carousel carousel--split" data-carousel>
+
+                <div class="carousel-info">
+                    <h3 class="carousel-title">VOLNS</h3>
+                    <p class="carousel-subtitle">Линейная пластика</p>
+
+                    <div class="divider"></div>
+
+                    <p class="carousel-text">
+                        Серия вертикальных композиций, построенных на ритме линий и оптической глубине.
+                        Листайте подборку — на фасадах этот эффект читается особенно выразительно.
+                    </p>
+
+                    <p class="carousel-hint">4 изображения · стрелки / свайп</p>
+                </div>
+
+                <div class="carousel-media">
+                    <div class="carousel-shell">
+                        <button class="carousel-arrow carousel-arrow--left" type="button" data-carousel-prev
+                            aria-label="Предыдущий">
+                            ←
+                        </button>
+
+                        <div class="carousel-viewport" tabindex="0" aria-label="Карусель VOLNS">
+                            <div class="carousel-track">
+                                <article class="carousel-slide">
+                                    <img src="/static/images/volns/volns1.jpeg" alt="VOLNS 1">
+                                </article>
+                                <article class="carousel-slide">
+                                    <img src="/static/images/volns/volns2.png" alt="VOLNS 2">
+                                </article>
+                                <article class="carousel-slide">
+                                    <img src="/static/images/volns/volns3.png" alt="VOLNS 3">
+                                </article>
+                                <article class="carousel-slide">
+                                    <img src="/static/images/volns/volns4.jpeg" alt="VOLNS 4">
+                                </article>
+                            </div>
+                        </div>
+
+                        <button class="carousel-arrow carousel-arrow--right" type="button" data-carousel-next
+                            aria-label="Следующий">
+                            →
+                        </button>
+                    </div>
+
+                    <div class="carousel-dots" role="tablist" aria-label="Переключение слайдов VOLNS">
+                        <button class="carousel-dot is-active" type="button" data-carousel-dot="0"
+                            aria-label="Слайд 1"></button>
+                        <button class="carousel-dot" type="button" data-carousel-dot="1" aria-label="Слайд 2"></button>
+                        <button class="carousel-dot" type="button" data-carousel-dot="2" aria-label="Слайд 3"></button>
+                        <button class="carousel-dot" type="button" data-carousel-dot="3" aria-label="Слайд 4"></button>
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <!-- ===================== WORLD EXAMPLES ===================== -->
+            <div class="world" id="world">
+                <div class="world-top">
+                    <h3>МИРОВЫЕ ПРИМЕРЫ</h3>
+                    <p class="world-note">6 кейсов · нажмите, чтобы открыть подборку</p>
+                </div>
+
+                <div class="world-grid">
+                    <!-- 1 -->
+                    <button class="world-card" type="button" data-world="boleslawiec">
+                        <div class="world-media">
+                            <img src="/static/images/wolrd_examples/Болеславец_Польша/IMG_1899.jpeg"
+                                alt="Болеславец, Польша">
+                        </div>
+                        <div class="world-caption">
+                            <div class="world-country">Польша</div>
+                            <div class="world-place">Болеславец</div>
+                        </div>
+                    </button>
+
+                    <!-- 2 -->
+                    <button class="world-card" type="button" data-world="gif">
+                        <div class="world-media">
+                            <img src="/static/images/wolrd_examples/Гиф-сюр-Иветт_Франция/IMG_1898.jpg"
+                                alt="Гиф-сюр-Иветт, Франция">
+                        </div>
+                        <div class="world-caption">
+                            <div class="world-country">Франция</div>
+                            <div class="world-place">Гиф-сюр-Иветт</div>
+                        </div>
+                    </button>
+
+                    <!-- 3 -->
+                    <button class="world-card" type="button" data-world="crevenskaya">
+                        <div class="world-media">
+                            <img src="/static/images/wolrd_examples/Кревенская гимназия_Франция/IMG_1913.jpeg"
+                                alt="Кревенская гимназия, Франция">
+                        </div>
+                        <div class="world-caption">
+                            <div class="world-country">Франция</div>
+                            <div class="world-place">Кревенская гимназия</div>
+                        </div>
+                    </button>
+
+                    <!-- 4 -->
+                    <button class="world-card" type="button" data-world="nashville">
+                        <div class="world-media">
+                            <img src="/static/images/wolrd_examples/Нэшвилл_США/IMG_1907.jpeg" alt="Нэшвилл, США">
+                        </div>
+                        <div class="world-caption">
+                            <div class="world-country">США</div>
+                            <div class="world-place">Нэшвилл</div>
+                        </div>
+                    </button>
+
+                    <!-- 5 -->
+                    <button class="world-card" type="button" data-world="sabatier">
+                        <div class="world-media">
+                            <img src="/static/images/wolrd_examples/Университет_Поля_Сабатье_Франция/IMG_1909.jpeg"
+                                alt="Университет Поля Сабатье, Франция">
+                        </div>
+                        <div class="world-caption">
+                            <div class="world-country">Франция</div>
+                            <div class="world-place">Университет Поля Сабатье</div>
+                        </div>
+                    </button>
+
+                    <!-- 6 -->
+                    <button class="world-card" type="button" data-world="florence">
+                        <div class="world-media">
+                            <img src="/static/images/wolrd_examples/Флоренция_Италия/IMG_1915.jpg"
+                                alt="Флоренция, Италия">
+                        </div>
+                        <div class="world-caption">
+                            <div class="world-country">Италия</div>
+                            <div class="world-place">Флоренция</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+
+
+            <!-- ===================== TILES CAROUSEL (CENTERED) ===================== -->
+            <div class="tiles" id="tiles">
+                <div class="tiles-head">
+                    <h3>ПАЛИТРА ПЛИТОК</h3>
+                    <p class="tiles-note">
+                        Подборка фактур и графики для фасадных композиций. Листайте — можно быстро оценить характер
+                        серии.
+                    </p>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="carousel carousel--center" id="tilesCarousel" data-carousel>
+                    <div class="carousel-media">
+                        <div class="carousel-shell carousel-shell--center">
+                            <button class="carousel-arrow carousel-arrow--left" type="button" data-carousel-prev
+                                aria-label="Предыдущий">
+                                ←
+                            </button>
+
+                            <div class="carousel-viewport" tabindex="0" aria-label="Карусель плиток">
+                                <div class="carousel-track">
+                                    <!-- заполняется через JS -->
+                                </div>
+                            </div>
+
+                            <button class="carousel-arrow carousel-arrow--right" type="button" data-carousel-next
+                                aria-label="Следующий">
+                                →
+                            </button>
+                        </div>
+
+                        <div class="carousel-dots carousel-dots--scroll" role="tablist"
+                            aria-label="Переключение слайдов плиток">
+                            <!-- заполняется через JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <!-- ===================== BIG GALLERY (NEW GRID) ===================== -->
+            <div class="gallery" id="gallery">
+                <div class="gallery-top">
+                    <h3>ГАЛЕРЕЯ</h3>
+                    <p class="gallery-note">6 работ · компактная сетка</p>
+                </div>
+
+                <div class="parent" aria-label="Галерея изображений (6 работ)">
+                    <figure class="g-item div1">
+                        <div class="g-media">
+                            <img src="/static/images/main_gallery/loshadi.jpg" alt="loshadi" loading="lazy"
+                                decoding="async">
+                        </div>
+                        <figcaption class="g-caption">loshadi</figcaption>
+                    </figure>
+
+                    <figure class="g-item div2">
+                        <div class="g-media">
+                            <img src="/static/images/main_gallery/lisi.png" alt="lisi" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="g-caption">lisi</figcaption>
+                    </figure>
+
+                    <figure class="g-item div3">
+                        <div class="g-media">
+                            <img src="/static/images/main_gallery/vsadnik.jpg" alt="vsadnik" loading="lazy"
+                                decoding="async">
+                        </div>
+                        <figcaption class="g-caption">vsadnik</figcaption>
+                    </figure>
+
+                    <figure class="g-item div4">
+                        <div class="g-media">
+                            <img src="/static/images/main_gallery/heta.jpg" alt="heta" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="g-caption">heta</figcaption>
+                    </figure>
+
+                    <figure class="g-item div5">
+                        <div class="g-media">
+                            <img src="/static/images/main_gallery/zaha.jpg" alt="zaha" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="g-caption">zaha</figcaption>
+                    </figure>
+
+                    <figure class="g-item div6">
+                        <div class="g-media">
+                            <img src="/static/images/main_gallery/peza.png" alt="peza" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="g-caption">peza</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+
+
+        </section>
+
+
+
+        <!-- ===================== CONTACTS SECTION ===================== -->
+        <section class="contacts" id="contacts">
+            <div class="contacts-left">
+                <h2>КОНТАКТЫ</h2>
+                <p class="subtitle">Связаться с нами</p>
+                <div class="divider"></div>
+
+                <p class="contacts-description">
+                    Напишите нам, чтобы обсудить проект, получить материалы или запросить консультацию по интеграции
+                    изображений в фасадные решения.
+                </p>
+            </div>
+
+            <div class="contacts-right" aria-label="Контактные данные">
+                <a class="contact-card" href="tel:+79991234567">
+                    <div class="contact-card__label">Телефон</div>
+                    <div class="contact-card__value">+7 (999) 123-45-67</div>
+                </a>
+
+                <a class="contact-card" href="mailto:hello@artinpec.com">
+                    <div class="contact-card__label">Email</div>
+                    <div class="contact-card__value">hello@artinpec.com</div>
+                </a>
+
+                <div class="contact-card contact-card--links">
+                    <div class="contact-card__label">Мессенджеры</div>
+                    <div class="contact-links">
+                        <a href="#" class="contact-link">Telegram</a>
+                        <span class="contact-sep">/</span>
+                        <a href="#" class="contact-link">WhatsApp</a>
+                        <span class="contact-sep">/</span>
+                        <a href="#" class="contact-link">Instagram</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contacts-footer" aria-label="Подпись">
+                <div class="contacts-footer__line"></div>
+                <p class="contacts-footer__note">Производство фасадов Art in PEC</p>
+            </div>
+        </section>
+
+    </div>
+    <!-- ======================================================== -->
+
+
+    <!-- ===================== WORLD MODAL ===================== -->
+    <div class="modal" id="worldModal" aria-hidden="true">
+        <div class="modal-backdrop" data-modal-close></div>
+
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Мировой пример">
+            <div class="modal-head">
+                <div class="modal-titleblock">
+                    <div class="modal-kicker">Мировой пример</div>
+                    <h3 class="modal-title" data-modal-title>—</h3>
+                    <p class="modal-meta" data-modal-meta>—</p>
+                </div>
+
+                <button class="modal-close" type="button" data-modal-close aria-label="Закрыть">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="carousel modal-carousel" id="modalCarousel" data-carousel>
+                    <div class="carousel-media">
+                        <div class="carousel-shell carousel-shell--modal">
+                            <button class="carousel-arrow carousel-arrow--left" type="button" data-carousel-prev
+                                aria-label="Предыдущий">←</button>
+
+                            <div class="carousel-viewport" tabindex="0" aria-label="Карусель мирового примера">
+                                <div class="carousel-track">
+                                    <!-- заполняется через JS -->
+                                </div>
+                            </div>
+
+                            <button class="carousel-arrow carousel-arrow--right" type="button" data-carousel-next
+                                aria-label="Следующий">→</button>
+                        </div>
+
+                        <div class="carousel-dots" role="tablist" aria-label="Переключение слайдов">
+                            <!-- заполняется через JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <script>
+        // ===================== CAROUSEL CORE (reliable 1-step paging) =====================
+        function initCarousel(root) {
+            const viewport = root.querySelector('.carousel-viewport');
+            const track = root.querySelector('.carousel-track');
+            const btnPrev = root.querySelector('[data-carousel-prev]');
+            const btnNext = root.querySelector('[data-carousel-next]');
+
+            if (!viewport || !track) return null;
+
+            let currentIndex = 0;
+            let lock = false;
+
+            const getSlides = () => Array.from(root.querySelectorAll('.carousel-slide'));
+            const getDots = () => Array.from(root.querySelectorAll('[data-carousel-dot]'));
+
+            const slideWidth = () => Math.max(1, viewport.clientWidth);
+            const clamp = (i, max) => {
+                if (max <= 0) return 0;
+                if (i < 0) return max - 1;
+                if (i >= max) return 0;
+                return i;
+            };
+
+            const setActiveDot = (idx) => {
+                const dots = getDots();
+                dots.forEach(d => d.classList.remove('is-active'));
+                const d = dots[idx];
+                if (d) d.classList.add('is-active');
+            };
+
+            const goTo = (idx, behavior = 'smooth') => {
+                const slides = getSlides();
+                const max = slides.length;
+                if (!max) return;
+
+                currentIndex = clamp(idx, max);
+                const x = slideWidth() * currentIndex;
+
+                viewport.scrollTo({ left: x, behavior });
+                setActiveDot(currentIndex);
+            };
+
+            const safeGo = (idx) => {
+                if (lock) return;
+                lock = true;
+                goTo(idx, 'smooth');
+                window.setTimeout(() => { lock = false; }, 320);
+            };
+
+            btnPrev && btnPrev.addEventListener('click', () => safeGo(currentIndex - 1));
+            btnNext && btnNext.addEventListener('click', () => safeGo(currentIndex + 1));
+
+            // dot clicks (delegation)
+            root.addEventListener('click', (e) => {
+                const dot = e.target.closest('[data-carousel-dot]');
+                if (!dot) return;
+                const idx = parseInt(dot.getAttribute('data-carousel-dot'), 10);
+                if (Number.isFinite(idx)) safeGo(idx);
+            });
+
+            // keyboard
+            viewport.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); safeGo(currentIndex - 1); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); safeGo(currentIndex + 1); }
+            });
+
+            // scroll -> update index (rAF)
+            let raf = null;
+            viewport.addEventListener('scroll', () => {
+                if (raf) return;
+                raf = requestAnimationFrame(() => {
+                    raf = null;
+                    const w = slideWidth();
+                    const slides = getSlides();
+                    const max = slides.length;
+                    if (!max) return;
+
+                    const idx = clamp(Math.round(viewport.scrollLeft / w), max);
+                    if (idx !== currentIndex) {
+                        currentIndex = idx;
+                        setActiveDot(currentIndex);
+                    }
+                });
+            }, { passive: true });
+
+            // resize keep alignment
+            window.addEventListener('resize', () => goTo(currentIndex, 'auto'), { passive: true });
+
+            const refresh = () => {
+                const slides = getSlides();
+                if (!slides.length) return;
+                currentIndex = clamp(currentIndex, slides.length);
+                goTo(currentIndex, 'auto');
+            };
+
+            return {
+                goTo,
+                refresh,
+                setIndex: (i) => { currentIndex = i; }
+            };
+        }
+
+        function fillCarouselFromImages(root, images) {
+            const track = root.querySelector('.carousel-track');
+            const dots = root.querySelector('.carousel-dots');
+            if (!track || !dots) return;
+
+            track.innerHTML = images.map((src, i) => `
+                <article class="carousel-slide">
+                    <img src="${src}" alt="slide ${i + 1}">
+                </article>
+            `).join('');
+
+            dots.innerHTML = images.map((_, i) => `
+                <button class="carousel-dot ${i === 0 ? 'is-active' : ''}" type="button" data-carousel-dot="${i}" aria-label="Слайд ${i + 1}"></button>
+            `).join('');
+        }
+
+        // ===================== PAGE INIT =====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // ===== Tiles carousel images (your list) =====
+            const tilesImages = [
+                "/static/images/tiles/tild3030-3861-4164-b835-323237363636___189l.jpg",
+                "/static/images/tiles/tild3034-6436-4062-b165-643565343765___166l.jpg",
+                "/static/images/tiles/tild3037-3130-4332-a533-633635353864___130l.jpg",
+                "/static/images/tiles/tild3037-3563-4734-b438-646466613531___139l.jpg",
+                "/static/images/tiles/tild3037-3631-4564-a166-633633356166___52l.jpg",
+                "/static/images/tiles/tild3037-3730-4334-a631-343961626138___178l.jpg",
+                "/static/images/tiles/tild3037-6666-4433-a230-633236306433___150l.jpg",
+                "/static/images/tiles/tild3038-3135-4062-b435-383463346237___136l.jpg",
+                "/static/images/tiles/tild3038-6534-4466-b265-666530363362___165l.jpg",
+                "/static/images/tiles/tild3038-6666-4535-b331-313765343033___179l.jpg",
+                "/static/images/tiles/tild3062-3736-4437-b132-633766613835___164l.jpg",
+                "/static/images/tiles/tild3064-6133-4337-b233-663363626334___81l.jpg",
+                "/static/images/tiles/tild3066-3331-4330-b664-653639626337___111l.jpg",
+                "/static/images/tiles/tild3066-3634-4664-b733-386436393239___149l.jpg",
+                "/static/images/tiles/tild3066-6236-4266-b665-656431393562___143l.jpg",
+                "/static/images/tiles/tild3131-3238-4264-a535-346330636337___151l.jpg",
+                "/static/images/tiles/tild3132-3730-4533-a635-626635383235___147l.jpg",
+                "/static/images/tiles/tild3135-3565-4031-a534-393030303539___72l.jpg",
+                "/static/images/tiles/tild3136-3630-4634-b166-386530326461___182l.jpg",
+                "/static/images/tiles/tild3137-3830-4266-a231-363131353165___71l.jpg",
+                "/static/images/tiles/tild3139-3832-4332-b339-346434643633___53l.jpg",
+                "/static/images/tiles/tild3164-3262-4165-b638-653263393131___107l.jpg",
+                "/static/images/tiles/tild3230-3934-4662-a666-383731323364___108l.jpg",
+                "/static/images/tiles/tild3230-6431-4136-b862-396632633535___187l.jpg",
+                "/static/images/tiles/tild3231-3534-4833-b032-373761383561___186l.jpg",
+                "/static/images/tiles/tild3232-6136-4766-a637-646161663661___173l.jpg",
+                "/static/images/tiles/tild3234-3038-4431-b930-613463306664___89l.jpg",
+                "/static/images/tiles/tild3237-3239-4138-b863-636434366436___160l.jpg",
+                "/static/images/tiles/tild3262-6631-4436-b366-393964323464___120l.jpg",
+                "/static/images/tiles/tild3263-3236-4162-b663-396432373861___148l.jpg",
+                "/static/images/tiles/tild3265-3731-4338-a630-313630623830___79l.jpg",
+                "/static/images/tiles/tild3266-3232-4066-a165-303635633038___122l.jpg",
+                "/static/images/tiles/tild3266-6332-4464-a331-323732316139___83l.jpg",
+                "/static/images/tiles/tild3330-6238-4864-a635-636438336538___155l.jpg",
+                "/static/images/tiles/tild3330-6437-4736-b565-376666666164___188l.jpg",
+                "/static/images/tiles/tild3334-6562-4534-b565-626638343966___125l.jpg",
+                "/static/images/tiles/tild3335-3566-4935-b039-353565666163___185l.jpg",
+                "/static/images/tiles/tild3335-6539-4631-b332-306166323063___154l.jpg",
+                "/static/images/tiles/tild3337-3365-4530-b935-303234616630___62l.jpg",
+                "/static/images/tiles/tild3337-6263-4539-b636-653630653335___94l.jpg",
+                "/static/images/tiles/tild3362-6561-4130-a433-316235303464___181l.jpg",
+                "/static/images/tiles/tild3366-6264-4164-a438-666664623666___152l.jpg",
+                "/static/images/tiles/tild3366-6565-4233-b965-393361623563___137l.jpg",
+                "/static/images/tiles/tild3433-3339-4863-b963-633861653565___128l.jpg",
+                "/static/images/tiles/tild3438-3839-4533-a331-373161643463___177l.jpg",
+                "/static/images/tiles/tild3438-6433-4132-b631-643761363162___73l.jpg",
+                "/static/images/tiles/tild3439-6335-4230-b163-636365303763___159l.jpg",
+                "/static/images/tiles/tild3462-3632-4735-b632-323261336263___183l.jpg",
+                "/static/images/tiles/tild3463-3764-4637-b632-656233316137___175l.jpg",
+                "/static/images/tiles/tild3465-6538-4261-b661-376466386534___180l.jpg",
+                "/static/images/tiles/tild3562-6638-4138-b131-633035393738___135l.jpg",
+                "/static/images/tiles/tild3563-3730-4233-a335-613464376133___170l.jpg",
+                "/static/images/tiles/tild3632-3430-4162-a135-656434613431___116l.jpg",
+                "/static/images/tiles/tild3633-6231-4535-b732-393132663962___161l.jpg",
+                "/static/images/tiles/tild3634-3732-4762-b462-643535386637___112l.jpg",
+                "/static/images/tiles/tild3635-3639-4531-b832-666364333234___129l.jpg",
+                "/static/images/tiles/tild3638-6438-4235-b136-303633343431___140l.jpg",
+                "/static/images/tiles/tild3639-3063-4466-b433-346538396636___157l.jpg",
+                "/static/images/tiles/tild3663-3935-4332-b035-616532326665___121l.jpg",
+                "/static/images/tiles/tild3664-3630-4531-a664-376139313933___97l.jpg",
+                "/static/images/tiles/tild3666-3736-4462-b563-353830613266___153l.jpg",
+                "/static/images/tiles/tild3730-3331-4163-a135-353433363136___174l.jpg",
+                "/static/images/tiles/tild3732-3262-4235-b066-396466336666___118l.jpg",
+                "/static/images/tiles/tild3735-3466-4265-a331-656135323562___93l.jpg",
+                "/static/images/tiles/tild3735-6262-4939-a138-303163346662___110l.jpg",
+                "/static/images/tiles/tild3736-6465-4131-a430-363037396236___117l.jpg",
+                "/static/images/tiles/tild3738-3961-4061-a566-663562643864___134l.jpg",
+                "/static/images/tiles/tild3764-3933-4838-b166-356165353138___158l.jpg",
+                "/static/images/tiles/tild3765-6262-4664-a630-343263373438___63l.jpg",
+                "/static/images/tiles/tild3830-3562-4664-b362-353434353063___168l.jpg",
+                "/static/images/tiles/tild3832-3330-4966-a463-343639613330___126l.jpg",
+                "/static/images/tiles/tild3833-3437-4162-a436-653239343235___142l.jpg",
+                "/static/images/tiles/tild3836-3866-4938-a665-643262386633___104l.jpg",
+                "/static/images/tiles/tild3863-3238-4863-b834-626531616130___115l.jpg",
+                "/static/images/tiles/tild3930-3731-4466-a534-343761636433___133l.jpg",
+                "/static/images/tiles/tild3938-3434-4736-a461-346666303932___106l.jpg",
+                "/static/images/tiles/tild3938-3664-4666-b637-303339623730___95l.jpg",
+                "/static/images/tiles/tild3964-3433-4666-a261-353035616135___109l.jpg",
+                "/static/images/tiles/tild3965-3034-4733-a563-623833643638___138l.jpg",
+                "/static/images/tiles/tild6134-3739-4432-a266-343961323664___144l.jpg",
+                "/static/images/tiles/tild6135-3363-4231-a435-303631316238___76l.jpg",
+                "/static/images/tiles/tild6232-3565-4439-b236-626531383337___145l.jpg",
+                "/static/images/tiles/tild6235-3338-4464-b666-306235633037___171l.jpg",
+                "/static/images/tiles/tild6236-6338-4561-b764-363730323764___163l.jpg",
+                "/static/images/tiles/tild6263-3931-4465-b237-313339643630___84l.jpg",
+                "/static/images/tiles/tild6264-3039-4935-b665-393964613735___127l.jpg",
+                "/static/images/tiles/tild6265-3339-4164-a438-643062346236___105l.jpg",
+                "/static/images/tiles/tild6330-3235-4539-a266-646439623339___54l.jpg",
+                "/static/images/tiles/tild6335-6232-4838-a237-353734613538___68l.jpg",
+                "/static/images/tiles/tild6336-3834-4263-b533-333633663530___162l.jpg",
+                "/static/images/tiles/tild6337-3038-4163-b532-643739373932___70l.jpg",
+                "/static/images/tiles/tild6337-6436-4166-b161-343733366365___169l.jpg",
+                "/static/images/tiles/tild6339-3564-4434-b132-366464623461___141l.jpg",
+                "/static/images/tiles/tild6366-3530-4338-a633-323031393335___119l.jpg",
+                "/static/images/tiles/tild6462-6133-4061-a132-313235663863___176l.jpg",
+                "/static/images/tiles/tild6530-3864-4861-b039-656535353435___131l.jpg",
+                "/static/images/tiles/tild6531-3664-4239-b036-323964303166___38l.jpg",
+                "/static/images/tiles/tild6532-3636-4338-a330-373661326230___124l.jpg",
+                "/static/images/tiles/tild6532-6262-4162-b966-626430393665___80l.jpg",
+                "/static/images/tiles/tild6561-3361-4564-a234-353032333134___156l.jpg",
+                "/static/images/tiles/tild6561-6661-4130-a663-643031303237___64l.jpg",
+                "/static/images/tiles/tild6562-3232-4963-b462-666639626364___114l.jpg",
+                "/static/images/tiles/tild6634-3239-4865-a136-323863313836___146l.jpg",
+                "/static/images/tiles/tild6636-3262-4432-a638-306434626361___184l.jpg",
+                "/static/images/tiles/tild6663-3862-4839-b834-653332363264___167l.jpg",
+                "/static/images/tiles/tild6664-6462-4464-b831-633064623865___69l.jpg"
+            ];
+
+            const tilesRoot = document.getElementById('tilesCarousel');
+            fillCarouselFromImages(tilesRoot, tilesImages);
+
+            // init all carousels in page (VOLNS + Tiles)
+            const pageCarousels = Array.from(document.querySelectorAll('.page-container [data-carousel]'))
+                .filter(el => el.id !== 'modalCarousel'); // modal init separately
+            const carouselAPIs = pageCarousels.map(root => ({ root, api: initCarousel(root) })).filter(x => x.api);
+
+            // ===== World modal data (real images per folder) =====
+            const worldData = {
+                boleslawiec: {
+                    title: "Болеславец",
+                    meta: "Польша",
+                    images: [
+                        "/static/images/wolrd_examples/Болеславец_Польша/IMG_1899.jpeg",
+                        "/static/images/wolrd_examples/Болеславец_Польша/IMG_1902.jpeg",
+                        "/static/images/wolrd_examples/Болеславец_Польша/IMG_1903.jpeg"
+                    ]
+                },
+                gif: {
+                    title: "Гиф-сюр-Иветт",
+                    meta: "Франция",
+                    images: [
+                        "/static/images/wolrd_examples/Гиф-сюр-Иветт_Франция/IMG_1898.jpg",
+                        "/static/images/wolrd_examples/Гиф-сюр-Иветт_Франция/IMG_7425.jpeg",
+                        "/static/images/wolrd_examples/Гиф-сюр-Иветт_Франция/IMG_7426.jpeg",
+                        "/static/images/wolrd_examples/Гиф-сюр-Иветт_Франция/IMG_7427.jpeg"
+                    ]
+                },
+                crevenskaya: {
+                    title: "Кревенская гимназия",
+                    meta: "Франция",
+                    images: [
+                        "/static/images/wolrd_examples/Кревенская гимназия_Франция/IMG_1913.jpeg",
+                        "/static/images/wolrd_examples/Кревенская гимназия_Франция/IMG_1914.jpeg"
+                    ]
+                },
+                nashville: {
+                    title: "Нэшвилл",
+                    meta: "США",
+                    images: [
+                        "/static/images/wolrd_examples/Нэшвилл_США/IMG_1907.jpeg"
+                    ]
+                },
+                sabatier: {
+                    title: "Университет Поля Сабатье",
+                    meta: "Франция",
+                    images: [
+                        "/static/images/wolrd_examples/Университет_Поля_Сабатье_Франция/IMG_1909.jpeg",
+                        "/static/images/wolrd_examples/Университет_Поля_Сабатье_Франция/IMG_1910.jpeg",
+                        "/static/images/wolrd_examples/Университет_Поля_Сабатье_Франция/IMG_1911_2.jpeg"
+                    ]
+                },
+                florence: {
+                    title: "Флоренция",
+                    meta: "Италия",
+                    images: [
+                        "/static/images/wolrd_examples/Флоренция_Италия/IMG_1915.jpg",
+                        "/static/images/wolrd_examples/Флоренция_Италия/IMG_1916_copy.jpg",
+                        "/static/images/wolrd_examples/Флоренция_Италия/IMG_1918.jpeg"
+                    ]
+                }
+            };
+
+            // ===== Modal wiring =====
+            const modal = document.getElementById('worldModal');
+            const modalTitle = modal.querySelector('[data-modal-title]');
+            const modalMeta = modal.querySelector('[data-modal-meta]');
+            const modalCarouselRoot = document.getElementById('modalCarousel');
+            const modalApi = initCarousel(modalCarouselRoot);
+
+            const openModal = (key) => {
+                const data = worldData[key];
+                if (!data) return;
+
+                modalTitle.textContent = data.title;
+                modalMeta.textContent = data.meta;
+
+                fillCarouselFromImages(modalCarouselRoot, data.images);
+
+                document.body.classList.add('is-modal-open');
+                modal.classList.add('is-open');
+                modal.setAttribute('aria-hidden', 'false');
+
+                if (modalApi) {
+                    modalApi.setIndex(0);
+                    modalApi.refresh();
+                    modalApi.goTo(0, 'auto');
+                }
+            };
+
+            const closeModal = () => {
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('is-modal-open');
+            };
+
+            document.querySelectorAll('[data-world]').forEach(btn => {
+                btn.addEventListener('click', () => openModal(btn.getAttribute('data-world')));
+            });
+
+            modal.querySelectorAll('[data-modal-close]').forEach(el => el.addEventListener('click', closeModal));
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+            });
+        });
+    </script>
+
+</body>
+
+</html>

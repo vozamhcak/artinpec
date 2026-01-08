@@ -1,0 +1,1007 @@
+/* ===================== ОБЩИЕ НАСТРОЙКИ ===================== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Advent Pro', sans-serif;
+    font-weight: 400;
+    color: #111;
+    background-color: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.page-container {
+    padding: 20px;
+    background-color: #fff;
+}
+
+/* ===================== HERO SECTION ===================== */
+.hero {
+    display: flex;
+    height: calc(100vh - 40px);
+    width: 100%;
+    gap: 20px;
+}
+
+/* ===================== ЛЕВАЯ КОЛОНКА ===================== */
+.hero-left {
+    flex: 1;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 3.2rem;
+    margin: 0 0 60px 0;
+    letter-spacing: 2px;
+    text-align: center;
+    align-self: center;
+    position: relative;
+    top: -5%;
+}
+
+.innovation-block {
+    max-width: 400px;
+    position: relative;
+    margin-top: 160px;
+}
+
+.innovation-block>*:not(.divider) {
+    margin-left: 20px;
+}
+
+.innovation-block h2 {
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.innovation-block p {
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+    margin: 20px 0;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background-color: #111;
+    margin: 20px 0;
+}
+
+/* ===================== ПРАВАЯ КОЛОНКА ===================== */
+.hero-right {
+    flex: 2.2;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.hero-image {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===================== ОВЕРЛЕЙ НА ИЗОБРАЖЕНИИ ===================== */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 40px;
+}
+
+.hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.photo-engraved {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.photo-engraved span {
+    font-weight: 500;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+}
+
+.photo-engraved .v-line {
+    width: 1px;
+    height: 35px;
+    background-color: #fff;
+}
+
+.hero-nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-nav a {
+    font-weight: 500;
+    text-decoration: none;
+    color: #fff;
+    font-size: 1rem;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    transition: opacity 0.3s;
+}
+
+.hero-nav a:hover {
+    opacity: 0.7;
+}
+
+/* ===================== VISUALIZER SECTION ===================== */
+.visualizer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 150px 60px;
+    gap: 80px;
+}
+
+.visualizer-video {
+    flex: 1.6;
+    display: flex;
+    justify-content: center;
+}
+
+.visualizer-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.visualizer-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.visualizer-text h2 {
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+}
+
+.visualizer-text .subtitle {
+    font-weight: 400;
+    font-size: 1rem;
+    color: #aaa;
+    margin-top: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.visualizer-text .description {
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #222;
+    margin: 15px 0;
+    max-width: 420px;
+}
+
+.visualizer-text .divider {
+    margin: 15px 0;
+}
+
+.try-link {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #111;
+    text-decoration: none;
+    border-bottom: 2px solid #111;
+    width: fit-content;
+    padding-bottom: 2px;
+    transition: opacity 0.3s;
+    letter-spacing: 0.5px;
+    margin-top: 25px;
+}
+
+.try-link:hover {
+    opacity: 0.6;
+}
+
+/* ===================== COLLECTION SECTION ===================== */
+.collection {
+    padding: 70px 60px 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+.collection-head h2 {
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+}
+
+.collection-head .subtitle {
+    font-weight: 400;
+    font-size: 1rem;
+    color: #aaa;
+    margin-top: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.collection-head .divider {
+    margin: 15px 0 0 0;
+}
+
+/* ===================== PLACEHOLDER (для мозаики) ===================== */
+.ph {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(700px 260px at 20% 10%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 60%),
+        linear-gradient(135deg, hsla(var(--hue, 210), 65%, 55%, 1), hsla(calc(var(--hue, 210) + 35), 70%, 50%, 1));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10);
+}
+
+.ph-label {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.92);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* ===================== CAROUSEL BASE ===================== */
+.carousel-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.carousel-shell {
+    position: relative;
+    width: min(540px, 42vw);
+}
+
+.carousel-shell--modal {
+    width: min(980px, 80vw);
+}
+
+.carousel-shell--center {
+    width: min(820px, 76vw);
+}
+
+.carousel-viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 14px;
+    outline: none;
+    scrollbar-width: none;
+}
+
+.carousel-viewport::-webkit-scrollbar {
+    height: 0;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 0;
+    padding: 0;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: min(70vh, 740px);
+}
+
+/* default img behavior inside carousels */
+.carousel-slide img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 14px;
+    background: transparent;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    color: #111;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, opacity 0.25s;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    user-select: none;
+}
+
+.carousel-arrow:hover {
+    opacity: 0.85;
+}
+
+.carousel-arrow:active {
+    transform: translateY(-50%) translateY(1px);
+}
+
+.carousel-arrow--left {
+    left: -18px;
+}
+
+.carousel-arrow--right {
+    right: -18px;
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-dots--scroll {
+    max-width: min(820px, 76vw);
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.carousel-dots--scroll::-webkit-scrollbar {
+    height: 0;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(17, 17, 17, 0.18);
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.25s, background 0.25s;
+    opacity: 0.95;
+    flex: 0 0 auto;
+}
+
+.carousel-dot:hover {
+    opacity: 1;
+}
+
+.carousel-dot.is-active {
+    background: #111;
+    transform: scale(1.08);
+}
+
+/* ===================== VOLNS SPLIT ===================== */
+.carousel--split {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.carousel-info {
+    max-width: 460px;
+}
+
+.carousel-title {
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.carousel-subtitle {
+    font-weight: 400;
+    font-size: 1rem;
+    color: #aaa;
+    margin: 6px 0 0 0;
+    letter-spacing: 0.5px;
+}
+
+.carousel-text {
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #222;
+    margin: 10px 0 0 0;
+}
+
+.carousel-hint {
+    margin-top: 16px;
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: rgba(17, 17, 17, 0.55);
+    letter-spacing: 0.4px;
+}
+
+/* ===================== WORLD EXAMPLES ===================== */
+.world {
+    margin-top: 18px;
+}
+
+.world-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.world-top h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.6px;
+    margin: 0;
+}
+
+.world-note {
+    margin: 0;
+    font-weight: 400;
+    font-size: 1rem;
+    color: #aaa;
+    letter-spacing: 0.5px;
+    text-align: right;
+}
+
+.world-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+}
+
+.world-card {
+    grid-column: span 4;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s, opacity 0.25s;
+    position: relative;
+}
+
+.world-card:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+.world-media {
+    height: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.world-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+}
+
+.world-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 16px 16px;
+    background: linear-gradient(to top, rgba(0,0,0,0.60), rgba(0,0,0,0));
+    color: #fff;
+}
+
+.world-country {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    opacity: 0.92;
+}
+
+.world-place {
+    margin-top: 4px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.4px;
+}
+
+/* ===================== TILES ===================== */
+.tiles {
+    margin-top: 24px;
+}
+
+.tiles-head {
+    max-width: 820px;
+}
+
+.tiles-head h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.6px;
+    margin: 0;
+}
+
+.tiles-note {
+    margin: 8px 0 0 0;
+    font-weight: 400;
+    font-size: 1rem;
+    color: #aaa;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+}
+
+.carousel--center {
+    margin-top: 18px;
+}
+
+/* tiles images often wider; keep nice */
+#tilesCarousel .carousel-slide {
+    height: min(62vh, 560px);
+}
+
+/* ===================== BIG GALLERY (NEW GRID) ===================== */
+.gallery {
+    margin-top: 22px;
+}
+
+.gallery-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.gallery-top h3 {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 0.6px;
+    margin: 0;
+}
+
+.gallery-note {
+    font-weight: 400;
+    font-size: 1rem;
+    color: #aaa;
+    letter-spacing: 0.5px;
+    margin: 0;
+    text-align: right;
+}
+
+/* grid container (equal row heights) */
+.parent {
+    max-width: 980px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    /* 4 ряда одинаковой высоты */
+    grid-template-rows: repeat(4, 1fr);
+
+    gap: 12px;
+
+    /* фиксируем общую высоту грида -> ряды реально становятся одинаковыми */
+    height: clamp(640px, 72vw, 860px);
+}
+
+/* карточка */
+.g-item {
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(17, 17, 17, 0.10);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, opacity 0.25s;
+
+    /* чтобы подпись не ломала сетку */
+    display: grid;
+    grid-template-rows: 1fr auto;
+
+    min-height: 0;
+}
+
+.g-item:hover {
+    transform: translateY(-2px);
+    opacity: 0.97;
+}
+
+/* медиа-область */
+.g-media {
+    position: relative;
+    min-height: 0;
+}
+
+/* изображение заполняет медиа-область */
+.g-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    object-fit: cover;
+    transform: scale(1.01);
+}
+
+/* подпись */
+.g-caption {
+    padding: 10px 12px 12px 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.4px;
+    color: rgba(17, 17, 17, 0.72);
+    text-transform: lowercase;
+    background: #fff;
+    border-top: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+/* размещение как вы задали */
+.div1 { grid-column: span 3 / span 3; }
+
+.div2 {
+    grid-column: span 2 / span 2;
+    grid-row-start: 2;
+}
+
+.div3 {
+    grid-column-start: 3;
+    grid-row-start: 2;
+}
+
+.div4 {
+    grid-column: span 2 / span 2;
+    grid-column-start: 2;
+    grid-row-start: 3;
+}
+
+.div5 {
+    grid-column-start: 1;
+    grid-row-start: 3;
+}
+
+.div6 {
+    grid-column: span 3 / span 3;
+    grid-row-start: 4;
+}
+
+/* ===================== CONTACTS SECTION ===================== */
+.contacts {
+    padding: 150px 60px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+.contacts-left {
+    flex: 1;
+    min-width: 280px;
+}
+
+.contacts-left h2 {
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+}
+
+.contacts-left .subtitle {
+    font-weight: 400;
+    font-size: 1rem;
+    color: #aaa;
+    margin-top: 4px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.contacts-left .divider {
+    margin: 15px 0;
+}
+
+.contacts-description {
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #222;
+    margin: 0;
+    max-width: 460px;
+}
+
+.contacts-right {
+    flex: 1.2;
+    min-width: 320px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.contact-card {
+    text-decoration: none;
+    color: #111;
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(17, 17, 17, 0.10);
+    border-radius: 12px;
+    padding: 18px 18px;
+    transition: transform 0.2s, opacity 0.3s, background 0.3s;
+    display: block;
+}
+
+.contact-card:hover {
+    opacity: 0.92;
+    background: rgba(0, 0, 0, 0.045);
+}
+
+.contact-card:active {
+    transform: translateY(1px);
+}
+
+.contact-card__label {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: rgba(17, 17, 17, 0.65);
+    margin-bottom: 6px;
+}
+
+.contact-card__value {
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: 0.3px;
+}
+
+.contact-card--links {
+    cursor: default;
+}
+
+.contact-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.contact-link {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #111;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.45);
+    padding-bottom: 2px;
+    transition: opacity 0.3s;
+}
+
+.contact-link:hover {
+    opacity: 0.65;
+}
+
+.contact-sep {
+    color: rgba(17, 17, 17, 0.35);
+    font-weight: 500;
+}
+
+.contacts-footer {
+    width: 100%;
+    margin-top: 34px;
+}
+
+.contacts-footer__line {
+    width: 60px;
+    height: 1px;
+    background: rgba(17, 17, 17, 0.35);
+    margin-bottom: 10px;
+}
+
+.contacts-footer__note {
+    margin: 0;
+    font-weight: 500;
+    font-size: 1rem;
+    color: rgba(17, 17, 17, 0.65);
+    letter-spacing: 0.4px;
+}
+
+/* ===================== MODAL ===================== */
+body.is-modal-open {
+    overflow: hidden;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+}
+
+.modal.is-open {
+    display: block;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.modal-panel {
+    position: relative;
+    width: min(1020px, calc(100vw - 40px));
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 22px 70px rgba(0,0,0,0.35);
+}
+
+.modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 22px 10px 22px;
+}
+
+.modal-kicker {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(17,17,17,0.55);
+}
+
+.modal-title {
+    margin: 6px 0 0 0;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.6px;
+}
+
+.modal-meta {
+    margin: 6px 0 0 0;
+    font-weight: 400;
+    font-size: 1rem;
+    color: #aaa;
+    letter-spacing: 0.5px;
+}
+
+.modal-close {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(0,0,0,0.05);
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: opacity 0.25s, transform 0.2s;
+}
+
+.modal-close:hover { opacity: 0.8; }
+.modal-close:active { transform: translateY(1px); }
+
+.modal-body {
+    padding: 10px 22px 22px 22px;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1100px) {
+    .visualizer { padding: 120px 40px; }
+    .collection { padding: 60px 40px 130px; }
+
+    .carousel--split {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .carousel-shell { width: min(560px, 86vw); }
+    .carousel-shell--center { width: min(900px, 90vw); }
+
+    .world-grid .world-card { grid-column: span 6; }
+}
+
+@media (max-width: 820px) {
+    .contacts { padding: 120px 40px; gap: 40px; }
+    .world-note, .gallery-note { text-align: left; }
+
+    .world-top, .gallery-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    /* gallery grid tweak */
+    .parent {
+        max-width: 720px;
+        gap: 10px;
+        height: clamp(700px, 110vw, 980px);
+    }
+}
+
+@media (max-width: 600px) {
+    .visualizer { padding: 90px 20px; flex-direction: column; gap: 30px; }
+    .collection { padding: 50px 20px 110px; }
+    .contacts { padding: 90px 20px; }
+
+    .hero { flex-direction: column; height: auto; }
+    .hero-left { padding: 40px 20px; }
+    .hero-right { height: 60vh; }
+
+    .world-grid .world-card { grid-column: span 12; }
+
+    .carousel-arrow--left { left: -10px; }
+    .carousel-arrow--right { right: -10px; }
+
+    .modal-panel { margin: 20px auto; }
+
+    /* gallery: stack for mobile */
+    .parent {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        height: auto;
+    }
+
+    .div1, .div2, .div3, .div4, .div5, .div6 {
+        grid-column: 1 / -1;
+        grid-row-start: auto;
+    }
+
+    /* фиксируем одинаковую высоту карт на мобиле */
+    .g-media {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+
+

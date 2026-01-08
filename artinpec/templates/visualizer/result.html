@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="step step-5">
+  <div class="result-container">
+    <h2>Результат визуализации</h2>
+
+    <div class="overlay-container">
+      <!-- фасад -->
+      <img id="resultFacade" class="facade-base" alt="Фасад">
+
+      <!-- наложенное изображение -->
+      <div id="resultOverlay" class="warp-box"></div>
+    </div>
+
+    <button id="restartBtn" class="btn primary">Заново</button>
+  </div>
+
+  <script>
+    (() => {
+      const facade = document.getElementById("resultFacade");
+      const overlay = document.getElementById("resultOverlay");
+
+      // --- загружаем данные из localStorage
+      const facadeSrc = localStorage.getItem("resultFacade");
+      const overlayType = localStorage.getItem("resultOverlayType"); // patternImage или uploadedImage
+      const overlaySrc = overlayType ? localStorage.getItem(overlayType) : null;
+      const transform = localStorage.getItem("resultTransform");
+      const sizeData = localStorage.getItem("resultOverlaySize");
+
+      // --- фасад
+      if (facadeSrc) {
+        facade.src = facadeSrc;
+      } else {
+        console.warn("⚠️ Фасад не найден в localStorage");
+      }
+
+      // --- наложение
+      if (overlaySrc) {
+        overlay.style.backgroundImage = `url(${overlaySrc})`;
+      } else {
+        console.warn("⚠️ Изображение наложения не найдено");
+      }
+
+      // --- размеры
+      if (sizeData) {
+        try {
+          const { width, height } = JSON.parse(sizeData);
+          overlay.style.width = width + "px";
+          overlay.style.height = height + "px";
+        } catch (err) {
+          console.error("Ошибка разбора размеров:", err);
+        }
+      }
+
+      // --- применяем трансформацию
+      if (transform && transform !== "none") {
+        overlay.style.transform = transform;
+      }
+
+      // --- кнопка "Заново"
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        localStorage.clear();
+        window.location.href = "/visualizer/image";
+      });
+    })();
+  </script>
+
+  <style>
+    /* ===== ШАГ 5 (результат) ===== */
+    .step-5 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      text-align: center;
+    }
+
+    .result-container h2 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .result-container .overlay-container {
+      position: relative;
+      width: auto;
+      max-width: 90%;
+      height: 70vh;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #f8f8f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .result-container .facade-base {
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .result-container .warp-box {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+
+    #restartBtn {
+      margin-top: 20px;
+    }
+  </style>
+</div>
+{% endblock %}

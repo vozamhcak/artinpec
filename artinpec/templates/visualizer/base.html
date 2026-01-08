@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art in PEC – Визуализатор</title>
+    <link rel="stylesheet" href="/static/css/reset.css">
+    <link rel="stylesheet" href="/static/css/style_visualizer.css">
+    <link rel="stylesheet" href="/static/css/fonts.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@11/lib/browser/math.js"></script>
+</head>
+
+<body>
+    <header class="viz-header">
+        <h1>Art in PEC – <span>Визуализатор</span></h1>
+        <a href="/" class="main-site-btn">основной сайт</a>
+    </header>
+
+    <main class="viz-main">
+        <nav class="viz-menu">
+            <a href="/visualizer/image" data-step="1">ИЗОБРАЖЕНИЕ</a>
+            <a href="/visualizer/pattern" data-step="2">УЗОР</a>
+            <a href="/visualizer/facade" data-step="3">ФАСАД</a>
+            <a href="/visualizer/overlay" data-step="4">НАЛОЖЕНИЕ</a>
+            <a href="/visualizer/result" data-step="5">РЕЗУЛЬТАТ</a>
+        </nav>
+
+        <section class="viz-content">
+            {% block content %}
+            {% endblock %}
+        </section>
+    </main>
+
+    <script src="/static/js/script_visualizer.js"></script>
+</body>
+
+</html>

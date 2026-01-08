@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="step step-4">
+  <div class="overlay-container">
+    <!-- фасад -->
+    <img id="facadeBase" class="facade-base" src="" alt="Фасад">
+
+    <!-- наложенное изображение -->
+    <div id="warpBox" class="warp-box"></div>
+
+    <!-- углы -->
+    <div class="handle handle-corner" id="h-tl" data-point="tl"></div>
+    <div class="handle handle-corner" id="h-tr" data-point="tr"></div>
+    <div class="handle handle-corner" id="h-bl" data-point="bl"></div>
+    <div class="handle handle-corner" id="h-br" data-point="br"></div>
+
+    <!-- ручки по центрам граней -->
+    <div class="handle handle-edge" id="h-top" data-edge="top"></div>
+    <div class="handle handle-edge" id="h-bottom" data-edge="bottom"></div>
+    <div class="handle handle-edge" id="h-left" data-edge="left"></div>
+    <div class="handle handle-edge" id="h-right" data-edge="right"></div>
+  </div>
+
+  <div class="overlay-controls">
+    <button id="resetOverlay" class="btn">Сбросить</button>
+    <button id="nextStep4" class="btn primary">Далее →</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjs@11/lib/browser/math.js"></script>
+  <script>
+    (() => {
+      const facadeBase = document.getElementById("facadeBase");
+      const warpBox = document.getElementById("warpBox");
+      const container = document.querySelector(".overlay-container");
+      if (!warpBox || !facadeBase || !container) return;
+
+      // --- источники
+      const facadeSrc = localStorage.getItem("selectedFacade");
+      const overlaySrc = localStorage.getItem("patternImage") || localStorage.getItem("uploadedImage");
+
+      if (facadeSrc) facadeBase.src = facadeSrc;
+      if (overlaySrc) warpBox.style.backgroundImage = `url(${overlaySrc})`;
+
+      // --- получаем размеры overlay-изображения (для корректной пропорции)
+      const tempImg = new Image();
+      tempImg.src = overlaySrc;
+      tempImg.onload = () => {
+        const aspect = tempImg.width / tempImg.height;
+        initOverlay(aspect);
+      };
+
+      function initOverlay(aspectRatio = 500 / 350) {
+        const b = getFacadeBounds();
+
+        // 🔹 рассчитываем высоту warpBox: максимум 70% высоты фасада
+        const maxOverlayHeight = (b.bottom - b.top) * 0.7;
+        const SRC_H = Math.min(maxOverlayHeight, 350); // ограничим дополнительно, чтобы не вылезло за экран
+        const SRC_W = Math.round(SRC_H * aspectRatio);
+
+        warpBox.style.width = SRC_W + "px";
+        warpBox.style.height = SRC_H + "px";
+
+        // центрирование warpBox относительно фасада
+        const centerX = (b.left + b.right) / 2;
+        const centerY = (b.top + b.bottom) / 2;
+        const startX = centerX - SRC_W / 2;
+        const startY = centerY - SRC_H / 2;
+
+        const points = {
+          tl: { x: startX, y: startY },
+          tr: { x: startX + SRC_W, y: startY },
+          bl: { x: startX, y: startY + SRC_H },
+          br: { x: startX + SRC_W, y: startY + SRC_H },
+        };
+
+
+        // --- функции
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+        function getFacadeBounds() {
+          const c = container.getBoundingClientRect();
+          const imgRatio = facadeBase.naturalWidth && facadeBase.naturalHeight
+            ? facadeBase.naturalWidth / facadeBase.naturalHeight
+            : 1.6;
+          const renderH = container.clientHeight;
+          const renderW = renderH * imgRatio;
+          const left = (container.clientWidth - renderW) / 2;
+          const top = 0;
+          return { left, top, right: left + renderW, bottom: top + renderH };
+        }
+
+        function clampPointInFacade(p) {
+          const b = getFacadeBounds();
+          p.x = clamp(p.x, b.left, b.right);
+          p.y = clamp(p.y, b.top, b.bottom);
+        }
+
+        function clampMove(dx, dy) {
+          const b = getFacadeBounds();
+          const minX = Math.min(points.tl.x, points.tr.x, points.bl.x, points.br.x);
+          const maxX = Math.max(points.tl.x, points.tr.x, points.bl.x, points.br.x);
+          const minY = Math.min(points.tl.y, points.tr.y, points.bl.y, points.br.y);
+          const maxY = Math.max(points.tl.y, points.tr.y, points.bl.y, points.br.y);
+          const dxMin = b.left - minX;
+          const dxMax = b.right - maxX;
+          const dyMin = b.top - minY;
+          const dyMax = b.bottom - maxY;
+          dx = clamp(dx, dxMin, dxMax);
+          dy = clamp(dy, dyMin, dyMax);
+          return { dx, dy };
+        }
+
+        const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
+        // --- позиционирование ручек
+        function updateHandles() {
+          const corners = ["tl", "tr", "bl", "br"];
+          corners.forEach(id => {
+            const el = document.getElementById(`h-${id}`);
+            el.style.left = `${points[id].x - 9}px`;
+            el.style.top = `${points[id].y - 9}px`;
+          });
+
+          const mids = {
+            top: midpoint(points.tl, points.tr),
+            bottom: midpoint(points.bl, points.br),
+            left: midpoint(points.tl, points.bl),
+            right: midpoint(points.tr, points.br),
+          };
+
+          for (const edge in mids) {
+            const el = document.getElementById(`h-${edge}`);
+            const w = 20, h = 8;
+            el.style.left = `${mids[edge].x - w / 2}px`;
+            el.style.top = `${mids[edge].y - h / 2}px`;
+          }
+        }
+
+        // --- вычисление гомографии
+        function computeHomography(src, dst) {
+          const A = [], B = [];
+          for (let i = 0; i < 4; i++) {
+            const [x, y] = src[i];
+            const [X, Y] = dst[i];
+            A.push([x, y, 1, 0, 0, 0, -x * X, -y * X]);
+            A.push([0, 0, 0, x, y, 1, -x * Y, -y * Y]);
+            B.push(X, Y);
+          }
+          const sol = math.lusolve(A, B);
+          const h = math.flatten(sol);
+          h.push(1);
+          return h;
+        }
+
+        function applyTransform() {
+          const src = [[0, 0], [SRC_W, 0], [0, SRC_H], [SRC_W, SRC_H]];
+          const dst = [
+            [points.tl.x, points.tl.y],
+            [points.tr.x, points.tr.y],
+            [points.bl.x, points.bl.y],
+            [points.br.x, points.br.y],
+          ];
+          const H = computeHomography(src, dst);
+          const m = [
+            H[0], H[3], 0, H[6],
+            H[1], H[4], 0, H[7],
+            0, 0, 1, 0,
+            H[2], H[5], 0, H[8],
+          ];
+          warpBox.style.transform = `matrix3d(${m.join(",")})`;
+          updateHandles();
+        }
+
+        const pointerToContainer = e => {
+          const r = container.getBoundingClientRect();
+          return { x: e.clientX - r.left, y: e.clientY - r.top };
+        };
+
+        let active = null, prev = { x: 0, y: 0 };
+
+        // --- обработка углов
+        document.querySelectorAll(".handle-corner").forEach(h => {
+          h.addEventListener("pointerdown", e => {
+            active = h.dataset.point;
+            prev = pointerToContainer(e);
+            h.setPointerCapture(e.pointerId);
+          });
+          h.addEventListener("pointermove", e => {
+            if (!active) return;
+            const cur = pointerToContainer(e);
+            const dx = cur.x - prev.x;
+            const dy = cur.y - prev.y;
+            prev = cur;
+            points[active].x += dx;
+            points[active].y += dy;
+            clampPointInFacade(points[active]);
+            applyTransform();
+          });
+          h.addEventListener("pointerup", () => active = null);
+        });
+
+        // --- обработка граней
+        const edgeToCorners = {
+          top: ["tl", "tr"],
+          bottom: ["bl", "br"],
+          left: ["tl", "bl"],
+          right: ["tr", "br"],
+        };
+        document.querySelectorAll(".handle-edge").forEach(h => {
+          h.addEventListener("pointerdown", e => {
+            active = h.dataset.edge;
+            prev = pointerToContainer(e);
+            h.setPointerCapture(e.pointerId);
+          });
+          h.addEventListener("pointermove", e => {
+            if (!active) return;
+            const cur = pointerToContainer(e);
+            const dx = cur.x - prev.x;
+            const dy = cur.y - prev.y;
+            prev = cur;
+            const corners = edgeToCorners[active];
+            corners.forEach(c => {
+              points[c].x += dx;
+              points[c].y += dy;
+              clampPointInFacade(points[c]);
+            });
+            applyTransform();
+          });
+          h.addEventListener("pointerup", () => active = null);
+        });
+
+        // --- перетаскивание всего warpBox
+        warpBox.addEventListener("pointerdown", e => {
+          active = "move";
+          prev = pointerToContainer(e);
+          warpBox.setPointerCapture(e.pointerId);
+        });
+        warpBox.addEventListener("pointermove", e => {
+          if (active !== "move") return;
+          const cur = pointerToContainer(e);
+          let dx = cur.x - prev.x;
+          let dy = cur.y - prev.y;
+          prev = cur;
+          const cl = clampMove(dx, dy);
+          dx = cl.dx; dy = cl.dy;
+          for (const k in points) {
+            points[k].x += dx;
+            points[k].y += dy;
+          }
+          applyTransform();
+        });
+        warpBox.addEventListener("pointerup", () => active = null);
+
+        // --- кнопки
+        document.getElementById("resetOverlay").addEventListener("click", () => {
+          const b = getFacadeBounds();
+          const cx = (b.left + b.right) / 2;
+          const cy = (b.top + b.bottom) / 2;
+          const x = cx - SRC_W / 2;
+          const y = cy - SRC_H / 2;
+          points.tl = { x, y };
+          points.tr = { x: x + SRC_W, y };
+          points.bl = { x, y: y + SRC_H };
+          points.br = { x: x + SRC_W, y: y + SRC_H };
+          applyTransform();
+        });
+
+        document.getElementById("nextStep4").addEventListener("click", () => {
+          const transform = window.getComputedStyle(warpBox).transform;
+          const overlaySrc = localStorage.getItem("patternImage") || localStorage.getItem("uploadedImage");
+          const facadeSrc = localStorage.getItem("selectedFacade");
+
+          // 🔹 сохраняем также реальные размеры warpBox
+          const warpWidth = warpBox.offsetWidth;
+          const warpHeight = warpBox.offsetHeight;
+
+          localStorage.setItem("resultFacade", facadeSrc);
+          if (localStorage.getItem("patternImage")) {
+            localStorage.setItem("resultOverlayType", "patternImage");
+          } else {
+            localStorage.setItem("resultOverlayType", "uploadedImage");
+          }
+          localStorage.setItem("resultTransform", transform);
+          localStorage.setItem("resultOverlaySize", JSON.stringify({ width: warpWidth, height: warpHeight }));
+
+          window.location.href = "/visualizer/result";
+        });
+
+
+        updateHandles();
+        applyTransform();
+      }
+    })();
+  </script>
+
+  <style>
+    .handle-edge {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border: 2px solid #111;
+      border-radius: 2px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      cursor: grab;
+      z-index: 6;
+      transition: transform 0.15s ease;
+    }
+
+    .handle-edge:active {
+      transform: scale(1.2);
+      cursor: grabbing;
+    }
+  </style>
+</div>
+{% endblock %}
